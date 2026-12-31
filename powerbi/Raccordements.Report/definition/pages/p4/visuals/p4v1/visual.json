@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p4v1",
+  "position": {
+    "x": 16,
+    "y": 204,
+    "z": 5,
+    "width": 1248,
+    "height": 500,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Poste source"
+                }
+              },
+              "queryRef": "Installations.Poste source",
+              "nativeQueryRef": "Poste source"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Nb raccordements"
+                }
+              },
+              "queryRef": "Installations.Nb raccordements",
+              "nativeQueryRef": "Nb raccordements"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Raccordements dernière année"
+                }
+              },
+              "queryRef": "Installations.Raccordements dernière année",
+              "nativeQueryRef": "Raccordements dernière année"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Puissance raccordée (MW)"
+                }
+              },
+              "queryRef": "Installations.Puissance raccordée (MW)",
+              "nativeQueryRef": "Puissance raccordée (MW)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "MW raccordés dernière année"
+                }
+              },
+              "queryRef": "Installations.MW raccordés dernière année",
+              "nativeQueryRef": "MW raccordés dernière année"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Part HTA"
+                }
+              },
+              "queryRef": "Installations.Part HTA",
+              "nativeQueryRef": "Part HTA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Installations"
+                  }
+                },
+                "Property": "MW raccordés dernière année"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Postes sources les plus sollicités (tri : MW raccordés la dernière année)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

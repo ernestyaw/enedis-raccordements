@@ -1,0 +1,66 @@
+table 'Petites installations'
+	lineageTag: 8a7c64fc-918b-54ab-b3a7-e560f5c77ceb
+
+	measure 'Nb petites installations' = SUM('Petites installations'[Nombre])
+		formatString: #,0
+		lineageTag: 637fee1d-c266-5b9b-b570-9a9ba9f6c9a8
+
+	measure 'Puissance petites installations (MW)' = DIVIDE(SUM('Petites installations'[Puissance (kW)]), 1000)
+		formatString: #,0.0
+		lineageTag: 5d43e8d8-f8b4-53fd-9ef1-3397053a4c64
+
+	measure 'Puissance moyenne petites (kW)' = DIVIDE(SUM('Petites installations'[Puissance (kW)]), [Nb petites installations])
+		formatString: #,0.0
+		lineageTag: 0f4c5422-0b03-530c-95b5-b129fc49e953
+
+	column Commune
+		dataType: string
+		lineageTag: d729c804-56cc-5433-b010-3c2e93cfc98e
+		summarizeBy: none
+		sourceColumn: Commune
+
+	column 'Code INSEE'
+		dataType: string
+		lineageTag: 2cdc980e-6bbc-53b8-af73-e471a841691e
+		summarizeBy: none
+		sourceColumn: Code INSEE
+
+	column 'Code département'
+		dataType: string
+		lineageTag: c5146d45-8b34-543d-911d-57cfb06fd7d1
+		summarizeBy: none
+		sourceColumn: Code département
+
+	column 'Filière'
+		dataType: string
+		lineageTag: d15ca6e8-f358-5cc2-8603-7fddc92fd4ad
+		summarizeBy: none
+		sourceColumn: Filière
+
+	column Nombre
+		dataType: int64
+		formatString: #,0
+		lineageTag: 90fa24a6-601e-5e2c-be4d-bd4a94d7c0dc
+		summarizeBy: sum
+		sourceColumn: Nombre
+
+	column 'Puissance (kW)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d79aa0e8-b21c-5950-875a-18448dc8efae
+		summarizeBy: sum
+		sourceColumn: Puissance (kW)
+
+	partition 'Petites installations' = m
+		mode: import
+		source =
+				let
+				    Fichier = DossierDonnees & "petites_installations.csv",
+				    Contenu = if Text.StartsWith(DossierDonnees, "http") then Web.Contents(Fichier) else File.Contents(Fichier),
+				    Source = Csv.Document(Contenu, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Vides = Table.ReplaceValue(Entetes, "", null, Replacer.ReplaceValue, {"Nombre", "Puissance (kW)"}),
+				    Types = Table.TransformColumnTypes(Vides, {{"Commune", type text}, {"Code INSEE", type text}, {"Code département", type text}, {"Filière", type text}, {"Nombre", Int64.Type}, {"Puissance (kW)", type number}}, "en-US")
+				in
+				    Types
+

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5v2",
+  "position": {
+    "x": 548,
+    "y": 204,
+    "z": 5,
+    "width": 716,
+    "height": 500,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Départements"
+                    }
+                  },
+                  "Property": "Département"
+                }
+              },
+              "queryRef": "Départements.Département",
+              "nativeQueryRef": "Département"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Départements"
+                    }
+                  },
+                  "Property": "Région"
+                }
+              },
+              "queryRef": "Départements.Région",
+              "nativeQueryRef": "Région"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Petites installations"
+                    }
+                  },
+                  "Property": "Nb petites installations"
+                }
+              },
+              "queryRef": "Petites installations.Nb petites installations",
+              "nativeQueryRef": "Nb petites installations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Petites installations"
+                    }
+                  },
+                  "Property": "Puissance petites installations (MW)"
+                }
+              },
+              "queryRef": "Petites installations.Puissance petites installations (MW)",
+              "nativeQueryRef": "Puissance petites installations (MW)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Petites installations"
+                    }
+                  },
+                  "Property": "Puissance moyenne petites (kW)"
+                }
+              },
+              "queryRef": "Petites installations.Puissance moyenne petites (kW)",
+              "nativeQueryRef": "Puissance moyenne petites (kW)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Petites installations"
+                  }
+                },
+                "Property": "Nb petites installations"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Par département'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

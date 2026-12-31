@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p3v2",
+  "position": {
+    "x": 548,
+    "y": 88,
+    "z": 4,
+    "width": 716,
+    "height": 616,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Départements"
+                    }
+                  },
+                  "Property": "Département"
+                }
+              },
+              "queryRef": "Départements.Département",
+              "nativeQueryRef": "Département"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Départements"
+                    }
+                  },
+                  "Property": "Région"
+                }
+              },
+              "queryRef": "Départements.Région",
+              "nativeQueryRef": "Région"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Nb raccordements"
+                }
+              },
+              "queryRef": "Installations.Nb raccordements",
+              "nativeQueryRef": "Nb raccordements"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Raccordements dernière année"
+                }
+              },
+              "queryRef": "Installations.Raccordements dernière année",
+              "nativeQueryRef": "Raccordements dernière année"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Évolution vs année précédente"
+                }
+              },
+              "queryRef": "Installations.Évolution vs année précédente",
+              "nativeQueryRef": "Évolution vs année précédente"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Puissance raccordée (MW)"
+                }
+              },
+              "queryRef": "Installations.Puissance raccordée (MW)",
+              "nativeQueryRef": "Puissance raccordée (MW)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Part HTA"
+                }
+              },
+              "queryRef": "Installations.Part HTA",
+              "nativeQueryRef": "Part HTA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Installations"
+                  }
+                },
+                "Property": "Raccordements dernière année"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Par département'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

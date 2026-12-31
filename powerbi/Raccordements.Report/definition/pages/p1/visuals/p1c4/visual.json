@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1c4",
+  "position": {
+    "x": 772,
+    "y": 88,
+    "z": 6,
+    "width": 244,
+    "height": 104,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Raccordements dernière année"
+                }
+              },
+              "queryRef": "Installations.Raccordements dernière année",
+              "nativeQueryRef": "Raccordements dernière année"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

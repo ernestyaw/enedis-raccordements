@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p4c2",
+  "position": {
+    "x": 1024,
+    "y": 88,
+    "z": 4,
+    "width": 240,
+    "height": 104,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "MW raccordés dernière année"
+                }
+              },
+              "queryRef": "Installations.MW raccordés dernière année",
+              "nativeQueryRef": "MW raccordés dernière année"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

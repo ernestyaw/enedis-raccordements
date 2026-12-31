@@ -1,0 +1,30 @@
+{
+ "installations_36kW_et_plus": 84021,
+ "lignes_ecartees_date_fictive": 7,
+ "lignes_agregees_sans_departement": 38,
+ "puissance_totale_MW": 50711.3,
+ "part_HTA_pct": 14.9,
+ "raccordements_2024": 13204,
+ "raccordements_2025": 17455,
+ "evolution_2025_vs_2024_pct": 32.2,
+ "MW_raccordes_2025": 6112.1,
+ "postes_source": 2112,
+ "petites_installations_metropole": 1108297,
+ "petites_installations_MW": 5611.6,
+ "raccordements_par_annee": {
+  "2012": 2890,
+  "2013": 2052,
+  "2014": 2255,
+  "2015": 1916,
+  "2016": 1433,
+  "2017": 2395,
+  "2018": 2475,
+  "2019": 3210,
+  "2020": 4292,
+  "2021": 6671,
+  "2022": 6803,
+  "2023": 7907,
+  "2024": 13204,
+  "2025": 17455
+ }
+}

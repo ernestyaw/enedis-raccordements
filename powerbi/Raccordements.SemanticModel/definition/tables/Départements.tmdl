@@ -1,0 +1,40 @@
+table 'Départements'
+	lineageTag: 65fa2257-3047-57a4-910f-e459ebf6592e
+
+	column 'Code département'
+		dataType: string
+		lineageTag: ac19c5fe-4f23-50b8-a43d-55b98aa06fbe
+		summarizeBy: none
+		sourceColumn: Code département
+
+	column 'Département'
+		dataType: string
+		lineageTag: 6ab69588-1250-5c6f-ac4c-6de1c2648da9
+		summarizeBy: none
+		sourceColumn: Département
+
+	column 'Code région'
+		dataType: string
+		lineageTag: 08fc621e-9620-5190-999c-d7698fb3f2a0
+		summarizeBy: none
+		sourceColumn: Code région
+
+	column 'Région'
+		dataType: string
+		lineageTag: 59d73b62-f3f6-5745-bf45-15797b5399f4
+		summarizeBy: none
+		sourceColumn: Région
+
+	partition 'Départements' = m
+		mode: import
+		source =
+				let
+				    Fichier = DossierDonnees & "departements.csv",
+				    Contenu = if Text.StartsWith(DossierDonnees, "http") then Web.Contents(Fichier) else File.Contents(Fichier),
+				    Source = Csv.Document(Contenu, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Vides = Entetes,
+				    Types = Table.TransformColumnTypes(Vides, {{"Code département", type text}, {"Département", type text}, {"Code région", type text}, {"Région", type text}}, "en-US")
+				in
+				    Types
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5c2",
+  "position": {
+    "x": 520,
+    "y": 88,
+    "z": 2,
+    "width": 244,
+    "height": 104,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Petites installations"
+                    }
+                  },
+                  "Property": "Puissance petites installations (MW)"
+                }
+              },
+              "queryRef": "Petites installations.Puissance petites installations (MW)",
+              "nativeQueryRef": "Puissance petites installations (MW)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

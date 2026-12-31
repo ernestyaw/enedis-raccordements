@@ -1,0 +1,124 @@
+table Installations
+	lineageTag: 810f3c10-88b4-502b-8a89-7d23a9706eb0
+
+	measure 'Nb raccordements' = COUNTROWS(Installations)
+		formatString: #,0
+		lineageTag: 2a6eeb88-74d3-5d92-b6d1-2bad2e601387
+
+	measure 'Puissance raccordée (MW)' = DIVIDE(SUM(Installations[Puissance (kW)]), 1000)
+		formatString: #,0.0
+		lineageTag: 475ff181-2c70-557f-b6c4-20fa9e83aaa9
+
+	measure 'Puissance moyenne (kW)' = AVERAGE(Installations[Puissance (kW)])
+		formatString: #,0
+		lineageTag: 5ff59a79-ade6-52d6-bcc8-3033c18ab063
+
+	measure 'Part HTA' = DIVIDE(CALCULATE([Nb raccordements], Installations[Tension] = "HTA"), [Nb raccordements])
+		formatString: 0.0%
+		lineageTag: 3c1cf4f1-8238-5186-87e3-ba1205c6b3d6
+
+	measure 'Nb postes source' = CALCULATE(DISTINCTCOUNT(Installations[Poste source]), Installations[Poste source] <> "Non renseigné")
+		formatString: #,0
+		lineageTag: 3ce4ad3f-de60-5bf8-b5fe-a737e4c6f921
+
+	measure 'Raccordements dernière année' =
+			VAR AnneeMax = MAX(Calendrier[Année])
+			RETURN CALCULATE([Nb raccordements], Calendrier[Année] = AnneeMax)
+		formatString: #,0
+		lineageTag: 697b831f-9fda-53fa-98bb-86d5a6f8b2ec
+
+	measure 'MW raccordés dernière année' =
+			VAR AnneeMax = MAX(Calendrier[Année])
+			RETURN CALCULATE([Puissance raccordée (MW)], Calendrier[Année] = AnneeMax)
+		formatString: #,0.0
+		lineageTag: db95e58e-a988-5780-9a3c-62cf89446236
+
+	measure 'Évolution vs année précédente' =
+			VAR AnneeMax = MAX(Calendrier[Année])
+			VAR N = CALCULATE([Nb raccordements], Calendrier[Année] = AnneeMax)
+			VAR N1 = CALCULATE([Nb raccordements], Calendrier[Année] = AnneeMax - 1)
+			RETURN DIVIDE(N - N1, N1)
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: c489e757-f904-5568-81f4-e436f35cc754
+
+	column Nom
+		dataType: string
+		lineageTag: dd26b5d0-bd6a-5a1f-af49-be2c0291bef8
+		summarizeBy: none
+		sourceColumn: Nom
+
+	column Commune
+		dataType: string
+		lineageTag: f8c5e372-54ac-5b06-913e-5c3e0bb330b9
+		summarizeBy: none
+		sourceColumn: Commune
+
+	column 'Code INSEE'
+		dataType: string
+		lineageTag: e0fe69ac-46e8-5d24-9c55-747baf14bcdb
+		summarizeBy: none
+		sourceColumn: Code INSEE
+
+	column 'Code département'
+		dataType: string
+		lineageTag: 994ed04a-f24b-51c3-8f52-93b5c9ce9bae
+		summarizeBy: none
+		sourceColumn: Code département
+
+	column 'Poste source'
+		dataType: string
+		lineageTag: e1290f2d-4689-556c-9315-8a3c3bcd6c1e
+		summarizeBy: none
+		sourceColumn: Poste source
+
+	column Tension
+		dataType: string
+		lineageTag: 1df905a5-9c19-5f95-8ff5-d6afb6ceccd2
+		summarizeBy: none
+		sourceColumn: Tension
+
+	column 'Mode de raccordement'
+		dataType: string
+		lineageTag: 955d1a7d-61af-5d20-82c5-e4b51972d629
+		summarizeBy: none
+		sourceColumn: Mode de raccordement
+
+	column 'Filière'
+		dataType: string
+		lineageTag: 002ad1d4-1ea4-5994-830d-fab724d15dfd
+		summarizeBy: none
+		sourceColumn: Filière
+
+	column Technologie
+		dataType: string
+		lineageTag: 0cb15add-9d53-593a-92de-dae42dbe74db
+		summarizeBy: none
+		sourceColumn: Technologie
+
+	column 'Puissance (kW)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f267cf6c-8e27-505c-b142-6acaa34516dd
+		summarizeBy: sum
+		sourceColumn: Puissance (kW)
+
+	column 'Date de raccordement'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9934e142-d550-5d8b-bd70-e25b278606e0
+		summarizeBy: none
+		sourceColumn: Date de raccordement
+
+	partition Installations = m
+		mode: import
+		source =
+				let
+				    Fichier = DossierDonnees & "installations.csv",
+				    Contenu = if Text.StartsWith(DossierDonnees, "http") then Web.Contents(Fichier) else File.Contents(Fichier),
+				    Source = Csv.Document(Contenu, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Vides = Table.ReplaceValue(Entetes, "", null, Replacer.ReplaceValue, {"Puissance (kW)", "Date de raccordement"}),
+				    Types = Table.TransformColumnTypes(Vides, {{"Nom", type text}, {"Commune", type text}, {"Code INSEE", type text}, {"Code département", type text}, {"Poste source", type text}, {"Tension", type text}, {"Mode de raccordement", type text}, {"Filière", type text}, {"Technologie", type text}, {"Puissance (kW)", type number}, {"Date de raccordement", type date}}, "en-US")
+				in
+				    Types
+

@@ -1,0 +1,33 @@
+table Calendrier
+	dataCategory: Time
+	lineageTag: f3876753-ee17-51f5-a456-e57e8361e834
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 2b78dd63-56b9-52bc-9713-1969eeb289c9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 625103e9-e5a2-55c7-ba0b-a9519255f9ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: bca536be-aafc-550f-a72d-7181718071ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+
+	partition Calendrier = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(1950, 1, 1), DATE(2025, 12, 31)), "Année", YEAR([Date]), "Mois", MONTH([Date]))
+

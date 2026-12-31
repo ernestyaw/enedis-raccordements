@@ -1,0 +1,12 @@
+relationship 2708ea7a-a80e-518d-b293-dd41b670974c
+	fromColumn: Installations.'Code département'
+	toColumn: 'Départements'.'Code département'
+
+relationship 409c2bf1-d37e-53a0-928e-174b221f4445
+	fromColumn: 'Petites installations'.'Code département'
+	toColumn: 'Départements'.'Code département'
+
+relationship 9b774384-a577-5567-8900-16300ce046cd
+	fromColumn: Installations.'Date de raccordement'
+	toColumn: Calendrier.Date
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1c5",
+  "position": {
+    "x": 1024,
+    "y": 88,
+    "z": 7,
+    "width": 240,
+    "height": 104,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Installations"
+                    }
+                  },
+                  "Property": "Évolution vs année précédente"
+                }
+              },
+              "queryRef": "Installations.Évolution vs année précédente",
+              "nativeQueryRef": "Évolution vs année précédente"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

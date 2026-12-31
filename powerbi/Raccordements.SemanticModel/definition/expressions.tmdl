@@ -1,0 +1,5 @@
+expression DossierDonnees = "https://raw.githubusercontent.com/ernestyaw/enedis-raccordements/main/data/clean/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 45970ab4-b6bb-5e09-b4a1-d6da6858b8cd
+
+	annotation PBI_ResultType = Text
+

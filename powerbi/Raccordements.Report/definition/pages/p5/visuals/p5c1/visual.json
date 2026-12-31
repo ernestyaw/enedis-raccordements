@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p5c1",
+  "position": {
+    "x": 268,
+    "y": 88,
+    "z": 1,
+    "width": 244,
+    "height": 104,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Petites installations"
+                    }
+                  },
+                  "Property": "Nb petites installations"
+                }
+              },
+              "queryRef": "Petites installations.Nb petites installations",
+              "nativeQueryRef": "Nb petites installations"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
